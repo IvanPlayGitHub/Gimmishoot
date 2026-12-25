@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f7f3e8" />
+  <meta name="theme-color" content="#f5f0e5" />
   <title>Gimmishoot</title>
   <link rel="stylesheet" href="./style.css" />
   <script type="importmap">
@@ -16,70 +16,44 @@
 </head>
 <body>
   <main class="menu-screen">
-    <div class="world" aria-hidden="true">
+    <div class="panorama" aria-hidden="true">
       <canvas id="world-canvas"></canvas>
-      <div class="world-vignette"></div>
+      <div class="panorama-wash"></div>
     </div>
 
-    <header class="brand" aria-label="Gimmishoot">
-      <div class="brand-burst">
-        <span>GIMMI</span>
-      </div>
-      <div class="brand-shoot">SHOOT<span class="brand-star">✦</span></div>
+    <header class="logo" aria-label="Gimmishoot">
+      <div class="logo-gimmie">GIMMI!</div>
+      <div class="logo-shoot">SHOOT</div>
     </header>
 
     <nav class="menu" aria-label="Главное меню">
-      <button class="menu-button play-button" data-action="play">
-        <span>PLAY!</span><i>✦</i>
-      </button>
-      <button class="menu-button" data-action="loadout">
-        <span>LOADOUT</span>
-      </button>
-      <button class="menu-button" data-action="settings">
-        <span>SETTINGS</span>
-      </button>
-      <button class="menu-button small-button" data-action="about">
-        <span>ABOUT</span>
-      </button>
+      <button class="menu-button play" data-action="play">Играть</button>
+      <button class="menu-button settings" data-action="settings">Настройки</button>
+      <button class="menu-button exit" data-action="exit">Выйти</button>
     </nav>
 
-    <section class="comic-corner" aria-label="Комиксные персонажи">
-      <div class="comic-spark spark-one">POW!</div>
-      <svg class="doodle doodle-one" viewBox="0 0 240 260" role="img" aria-label="Забавный нарисованный персонаж">
-        <g fill="#fffdf7" stroke="#171717" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M56 87 Q30 50 69 28 Q104 2 145 29 Q183 17 194 59 L184 111 Q210 147 181 188 Q159 222 104 208 Q53 226 35 179 Q13 140 56 87Z"/>
-          <path d="M62 88 Q40 64 22 75 Q6 85 25 103 L54 117"/>
-          <path d="M175 89 Q206 63 222 84 Q232 101 205 119 L181 127"/>
-          <path d="M79 94 Q91 79 105 93 M139 91 Q153 77 166 91" fill="none"/>
-          <path d="M91 137 Q124 165 159 131 Q154 178 117 177 Q97 169 91 137Z"/>
-          <path d="M102 143 L104 161 M126 151 L126 171 M146 145 L144 163" fill="none" stroke-width="3"/>
-        </g>
-        <path d="M72 54 Q91 39 106 54 M142 49 Q158 37 173 54" fill="none" stroke="#171717" stroke-width="5" stroke-linecap="round"/>
-      </svg>
-      <svg class="doodle doodle-two" viewBox="0 0 210 230" role="img" aria-label="Второй забавный персонаж">
-        <g fill="#fffdf7" stroke="#171717" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M46 63 Q54 15 104 22 Q159 11 171 62 L183 147 Q167 198 108 195 Q42 205 28 151Z"/>
-          <path d="M55 57 Q21 35 14 69 Q8 94 43 102 M164 57 Q197 32 202 68 L179 104"/>
-          <ellipse cx="83" cy="91" rx="14" ry="19"/>
-          <ellipse cx="137" cy="91" rx="14" ry="19"/>
-          <path d="M73 137 Q105 159 150 132 Q145 174 111 175 Q84 170 73 137Z"/>
-          <path d="M86 142 L89 161 M111 148 L111 170 M135 142 L133 160" fill="none" stroke-width="3"/>
-        </g>
-      </svg>
-      <div class="comic-caption">READY<br>TO SHOOT?</div>
-    </section>
+    <img
+      class="menu-art"
+      src="./assets/menu-art.png"
+      alt=""
+      onerror="this.hidden = true"
+    />
+    <div class="art-placeholder" aria-hidden="true">
+      <span>YOUR ART</span>
+      <small>assets/menu-art.png</small>
+    </div>
 
-    <div class="bottom-note"><span class="live-dot"></span> BROWSER ARENA · PRE-ALPHA</div>
-    <div class="version">GIMMISHOOT // 0.1</div>
+    <div class="footer-left">BROWSER MULTIPLAYER SHOOTER</div>
+    <div class="footer-right">PRE-ALPHA · 0.1</div>
 
-    <div class="modal" id="notice" hidden>
+    <section class="modal" id="modal" hidden>
       <div class="modal-card">
         <button class="modal-close" aria-label="Закрыть">×</button>
-        <div class="modal-kicker">GIMMISHOOT</div>
-        <h2 id="modal-title">COMING SOON!</h2>
-        <p id="modal-copy">Этот раздел пока находится в разработке.</p>
+        <p class="modal-eyebrow">GIMMISHOOT</p>
+        <h1 id="modal-title">Скоро!</h1>
+        <p id="modal-text">Этот раздел пока в разработке.</p>
       </div>
-    </div>
+    </section>
   </main>
   <script type="module" src="./src/main.js"></script>
 </body>
