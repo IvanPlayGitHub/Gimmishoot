@@ -1,53 +1,283 @@
-@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@800;900;1000&display=swap');
-
-:root {
-  --ink: #171613;
-  --paper: #f5f0e5;
-  --red: #f16a4d;
-  --yellow: #ffe16a;
-  --blue: #9de0e4;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-* { box-sizing: border-box; }
-html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
-body { background: var(--paper); color: var(--ink); font-family: Nunito, sans-serif; }
-.menu-screen { position: relative; width: 100%; height: 100%; min-height: 540px; overflow: hidden; isolation: isolate; background: #cce8df; }
-.panorama { position: absolute; inset: 0; z-index: -2; background: linear-gradient(#a9dfe9 0%, #e8edcf 60%, #8fc77f 61%, #70b66e 100%); }
-#world-canvas { display: block; width: 100%; height: 100%; }
-.panorama-wash { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(245,240,229,.97) 0%, rgba(245,240,229,.88) 32%, rgba(245,240,229,.14) 60%, transparent 100%), linear-gradient(0deg, rgba(39,71,43,.16), transparent 30%); pointer-events: none; }
-.logo { position: absolute; z-index: 2; top: clamp(25px, 5vh, 58px); left: clamp(25px, 6vw, 92px); transform: rotate(-4deg); line-height: .78; user-select: none; }
-.logo-gimmie { display: inline-block; padding: 5px 17px 9px; background: var(--yellow); border: 4px solid var(--ink); border-radius: 48% 42% 45% 38% / 35% 45% 40% 55%; font: clamp(38px, 5.2vw, 66px) Bangers, cursive; letter-spacing: 3px; transform: rotate(-2deg); box-shadow: 4px 5px 0 var(--ink); }
-.logo-shoot { margin: 5px 0 0 85px; font: clamp(43px, 5.8vw, 75px) Bangers, cursive; letter-spacing: 5px; -webkit-text-stroke: 1px var(--paper); text-shadow: 4px 4px 0 var(--ink); }
-.menu { position: absolute; z-index: 3; left: clamp(25px, 6.5vw, 100px); top: 43%; width: clamp(225px, 27vw, 340px); display: flex; flex-direction: column; gap: 17px; transform: translateY(-10%); }
-.menu-button { position: relative; min-height: 67px; padding: 8px 24px 12px; border: 4px solid var(--ink); color: var(--ink); background: #fffdf6; cursor: pointer; font: clamp(31px, 3.2vw, 42px) Bangers, cursive; letter-spacing: 2px; text-align: center; box-shadow: 5px 6px 0 var(--ink); transition: transform .14s ease, background .14s ease, box-shadow .14s ease; }
-.menu-button::before { content: ""; position: absolute; inset: 4px; border: 1.5px dashed rgba(23,22,19,.4); pointer-events: none; }
-.menu-button.play { background: var(--red); transform: rotate(-2deg); min-height: 83px; font-size: clamp(43px, 4vw, 54px); }
-.menu-button.settings { width: 94%; margin-left: 12px; transform: rotate(1.2deg); }
-.menu-button.exit { width: 78%; margin-left: 28px; transform: rotate(-1.5deg); background: var(--yellow); }
-.menu-button:hover { z-index: 2; transform: translate(7px, -3px) rotate(0deg) scale(1.035); background: var(--blue); box-shadow: 8px 9px 0 var(--ink); }
-.menu-button:active { transform: translate(3px, 3px) scale(.99); box-shadow: 2px 3px 0 var(--ink); }
-.menu-art { position: absolute; z-index: 2; right: clamp(15px, 5vw, 75px); bottom: -1%; width: min(45vw, 570px); max-height: 83vh; object-fit: contain; object-position: bottom right; filter: drop-shadow(5px 6px 0 rgba(23,22,19,.12)); pointer-events: none; }
-.art-placeholder { position: absolute; z-index: 1; right: 7%; bottom: 8%; width: min(40vw, 500px); height: 60vh; display: grid; place-content: center; text-align: center; border: 3px dashed rgba(23,22,19,.25); color: rgba(23,22,19,.35); transform: rotate(2deg); pointer-events: none; }
-.art-placeholder span { font: 42px Bangers, cursive; letter-spacing: 4px; }
-.art-placeholder small { font-size: 11px; font-weight: 900; }
-.menu-art:not([hidden]) + .art-placeholder { display: none; }
-.footer-left, .footer-right { position: absolute; z-index: 3; bottom: 18px; font-size: 10px; font-weight: 1000; letter-spacing: 2px; }
-.footer-left { left: 25px; }
-.footer-right { right: 25px; }
-.modal { position: absolute; z-index: 10; inset: 0; display: grid; place-items: center; background: rgba(20,25,24,.48); backdrop-filter: blur(5px); }
-.modal[hidden] { display: none; }
-.modal-card { position: relative; width: min(90vw, 420px); padding: 32px; border: 4px solid var(--ink); background: var(--paper); box-shadow: 8px 8px 0 var(--ink); text-align: center; transform: rotate(-1deg); }
-.modal-eyebrow { margin: 0; color: var(--red); font: 20px Bangers, cursive; letter-spacing: 3px; }
-.modal-card h1 { margin: 8px 0; font: 48px Bangers, cursive; }
-.modal-card p:last-child { margin-bottom: 0; font-weight: 900; }
-.modal-close { position: absolute; top: 4px; right: 10px; border: 0; background: none; font-size: 30px; cursor: pointer; }
+
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #e8eee0;
+    font-family: Arial, sans-serif;
+}
+
+.menu-screen {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* 3D ПАНОРАМА */
+
+.panorama {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+#world-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.panorama-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        rgba(245, 240, 229, 0.96) 0%,
+        rgba(245, 240, 229, 0.85) 30%,
+        rgba(245, 240, 229, 0.15) 65%,
+        transparent 100%
+    );
+}
+
+/* ЛОГОТИП */
+
+.logo {
+    position: absolute;
+    z-index: 3;
+
+    top: 3%;
+    left: 4%;
+
+    width: min(35vw, 450px);
+}
+
+.logo img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+}
+
+/* МЕНЮ */
+
+.menu {
+    position: absolute;
+    z-index: 4;
+
+    left: 5%;
+    top: 42%;
+
+    width: min(30vw, 390px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 12px;
+}
+
+/* КНОПКИ */
+
+.menu-button {
+    display: block;
+
+    width: 100%;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.18s ease,
+        filter 0.18s ease;
+}
+
+.menu-button img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+}
+
+.menu-button:nth-child(1) {
+    width: 110%;
+    transform: rotate(-2deg);
+}
+
+.menu-button:nth-child(2) {
+    width: 100%;
+    margin-left: 5%;
+    transform: rotate(1deg);
+}
+
+.menu-button:nth-child(3) {
+    width: 82%;
+    margin-left: 12%;
+    transform: rotate(-1deg);
+}
+
+.menu-button:hover {
+    transform: translateX(10px) scale(1.04);
+    filter: brightness(1.1);
+}
+
+.menu-button:active {
+    transform: scale(0.97);
+}
+
+/* АРТ ПЕРСОНАЖЕЙ */
+
+.character-art {
+    position: absolute;
+    z-index: 2;
+
+    right: 0;
+    bottom: 0;
+
+    width: 65%;
+    height: 96%;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+
+    pointer-events: none;
+}
+
+.character-art img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+    object-position: right bottom;
+}
+
+/* ВЕРСИЯ */
+
+.version {
+    position: absolute;
+    z-index: 5;
+
+    bottom: 18px;
+    right: 22px;
+
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    color: #242424;
+}
+
+/* ОКНО */
+
+.modal {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal-content {
+    position: relative;
+
+    width: min(90%, 420px);
+    padding: 35px;
+
+    background: #f5f0e5;
+    border: 4px solid #171613;
+
+    box-shadow: 8px 8px 0 #171613;
+
+    text-align: center;
+}
+
+.modal-content h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.modal-content p {
+    font-weight: bold;
+}
+
+.modal-close {
+    position: absolute;
+    right: 12px;
+    top: 5px;
+
+    border: none;
+    background: transparent;
+
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* МОБИЛЬНЫЕ УСТРОЙСТВА */
+
 @media (max-width: 700px) {
-  .panorama-wash { background: linear-gradient(90deg, rgba(245,240,229,.96), rgba(245,240,229,.72) 67%, rgba(245,240,229,.12)), linear-gradient(0deg, rgba(39,71,43,.18), transparent 35%); }
-  .logo { top: 22px; left: 20px; }
-  .logo-shoot { margin-left: 62px; }
-  .menu { top: 39%; left: 22px; width: min(64vw, 275px); gap: 12px; }
-  .menu-button { min-height: 55px; }
-  .menu-button.play { min-height: 70px; }
-  .menu-art { width: 65vw; max-height: 47vh; right: -5%; bottom: 4%; }
-  .art-placeholder { width: 57vw; height: 37vh; right: 2%; bottom: 8%; }
-  .footer-left, .footer-right { bottom: 10px; font-size: 8px; }
+
+    .logo {
+        top: 2%;
+        left: 4%;
+        width: min(60vw, 300px);
+    }
+
+    .menu {
+        left: 4%;
+        top: 39%;
+        width: 55%;
+        gap: 8px;
+    }
+
+    .character-art {
+        width: 85%;
+        height: 60%;
+
+        right: -5%;
+        bottom: 2%;
+    }
+
+    .panorama-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(245, 240, 229, 0.95),
+            rgba(245, 240, 229, 0.65) 65%,
+            transparent
+        );
+    }
+
+    .version {
+        font-size: 8px;
+        bottom: 10px;
+        right: 10px;
+    }
 }
